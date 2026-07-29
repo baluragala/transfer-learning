@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.ipynb_checkpoints/
+
+# Data — downloaded on first use, never committed (~150 MB)
+data/cache/
+
+# Model checkpoints
+*.pt
+*.pth
+!data/results/*.json
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Plots produced by notebooks
+figures/

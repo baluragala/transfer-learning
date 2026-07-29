@@ -1,0 +1,28 @@
+{
+  "name": "domain_readiness",
+  "environment": {
+    "torch": "2.13.0",
+    "device": "mps (Apple Silicon GPU)",
+    "threads": 10
+  },
+  "data": {
+    "hymenoptera": {
+      "domain": "near",
+      "probe_val_acc": 0.9346405267715454,
+      "nearest_centroid_acc": 0.9631147384643555,
+      "chance": 0.5,
+      "lift_over_chance": 0.9262294769287109,
+      "n_classes": 2,
+      "elapsed": 0.33206701278686523
+    },
+    "eurosat": {
+      "domain": "far",
+      "probe_val_acc": 0.8976296186447144,
+      "nearest_centroid_acc": 0.8109999895095825,
+      "chance": 0.1,
+      "lift_over_chance": 0.7899999883439806,
+      "n_classes": 10,
+      "elapsed": 14.598883152008057
+    }
+  }
+}

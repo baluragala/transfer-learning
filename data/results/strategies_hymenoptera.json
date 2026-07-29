@@ -1,0 +1,1244 @@
+{
+  "name": "strategies_hymenoptera",
+  "environment": {
+    "torch": "2.13.0",
+    "device": "mps (Apple Silicon GPU)",
+    "threads": 10
+  },
+  "runs": [
+    {
+      "config": {
+        "name": "scratch",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": false,
+        "trainable": "all",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 32,
+        "head_lr": 0.001,
+        "backbone_lr": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "stem",
+        "layer1",
+        "layer2",
+        "layer3",
+        "layer4",
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 11177538,
+        "frozen": 0,
+        "trainable_pct": 100.0
+      },
+      "lr_groups": {
+        "stem": 0.001,
+        "layer1": 0.001,
+        "layer2": 0.001,
+        "layer3": 0.001,
+        "layer4": 0.001,
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          1.083199405279316,
+          0.8051696048408258,
+          0.6009376625545689,
+          0.531222054704291,
+          0.5251157342410478,
+          0.4778423231156146
+        ],
+        "train_acc": [
+          0.5327868852459017,
+          0.610655737704918,
+          0.6762295081967213,
+          0.7336065573770492,
+          0.7336065573770492,
+          0.7745901639344263
+        ],
+        "val_loss": [
+          1.4148750718122993,
+          9.342690859744751,
+          0.9453437016680349,
+          1.0581078295614206,
+          0.7685352400237438,
+          0.6634362974977182
+        ],
+        "val_acc": [
+          0.5098039215686274,
+          0.45751633986928103,
+          0.6209150326797386,
+          0.6405228758169934,
+          0.6666666666666666,
+          0.6601307189542484
+        ],
+        "lrs": [
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          10.140979807635123,
+          5.0042687624514395,
+          2.8165799056737493,
+          2.872172756689833,
+          3.2073951410731274,
+          2.4068811736729545
+        ],
+        "epoch_times": [
+          2.9948301315307617,
+          1.6423029899597168,
+          1.5890648365020752,
+          1.554358959197998,
+          1.6290841102600098,
+          1.591831922531128
+        ],
+        "trainable_at_epoch": [
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.6666666666666666,
+        "best_epoch": 4,
+        "total_time": 11.00147294998169,
+        "overfit_gap": 0.1144594449801779
+      },
+      "evaluation": {
+        "accuracy": 0.6601307189542484,
+        "loss": 0.6634362974977182,
+        "per_class_acc": {
+          "ants": 0.7857142857142857,
+          "bees": 0.5542168674698795
+        },
+        "confusion": [
+          [
+            55,
+            15
+          ],
+          [
+            37,
+            46
+          ]
+        ],
+        "top_k": {
+          "1": 0.6601307189542484
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0756922795440575,
+        "layer1": 0.08456461681446135,
+        "layer2": 0.10771622917989962,
+        "layer3": 0.15355569816690678,
+        "layer4": 0.19831777443605136
+      },
+      "bn_stat_drift": {
+        "stem": 0.5618066330670867,
+        "layer1": 1.4824777951957793,
+        "layer2": 2.1610687862824425,
+        "layer3": 5.122022987634388,
+        "layer4": 30.219688656803562
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.54723619222641,
+        "cosine_distance": 0.45276380777359004,
+        "norm_ratio": 1.0402439832687378
+      },
+      "latency": {
+        "median_ms": 1.306458500039298,
+        "p90_ms": 1.3162790914066136,
+        "images_per_sec": 765.4280637080475,
+        "batch_size": 1
+      },
+      "wall_time": 12.29949402809143
+    },
+    {
+      "config": {
+        "name": "frozen (head)",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "head",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 32,
+        "head_lr": 0.001,
+        "backbone_lr": null,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 1026,
+        "frozen": 11176512,
+        "trainable_pct": 0.009179123345409337
+      },
+      "lr_groups": {
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.6475760760854502,
+          0.45007885479536214,
+          0.3460542510767452,
+          0.30322388645078313,
+          0.23556499256462346,
+          0.2169855290749034
+        ],
+        "train_acc": [
+          0.6352459016393442,
+          0.8155737704918032,
+          0.8852459016393442,
+          0.8975409836065574,
+          0.9426229508196722,
+          0.9467213114754098
+        ],
+        "val_loss": [
+          0.553841275327346,
+          0.35026417078535543,
+          0.31138739554710637,
+          0.26301464535831626,
+          0.2491970648562986,
+          0.23301488628574446
+        ],
+        "val_acc": [
+          0.7058823529411765,
+          0.8496732026143791,
+          0.8823529411764706,
+          0.8954248366013072,
+          0.8954248366013072,
+          0.9150326797385621
+        ],
+        "lrs": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          4.065955044778094,
+          2.984402178858263,
+          2.311452401676185,
+          3.2962237531632823,
+          2.0979468535311647,
+          2.0062335048196456
+        ],
+        "epoch_times": [
+          1.0858681201934814,
+          1.0412118434906006,
+          1.0139169692993164,
+          0.9664168357849121,
+          0.9953780174255371,
+          0.9911220073699951
+        ],
+        "trainable_at_epoch": [
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.9150326797385621,
+        "best_epoch": 5,
+        "total_time": 6.093913793563843,
+        "overfit_gap": 0.03168863173684777
+      },
+      "evaluation": {
+        "accuracy": 0.9150326797385621,
+        "loss": 0.23301488628574446,
+        "per_class_acc": {
+          "ants": 0.8857142857142857,
+          "bees": 0.9397590361445783
+        },
+        "confusion": [
+          [
+            62,
+            8
+          ],
+          [
+            5,
+            78
+          ]
+        ],
+        "top_k": {
+          "1": 0.9150326797385621
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "bn_stat_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "feature_drift": {
+        "cosine_similarity": 1.0,
+        "cosine_distance": 0.0,
+        "norm_ratio": 1.0
+      },
+      "latency": {
+        "median_ms": 1.3949165077065118,
+        "p90_ms": 1.6514790899236687,
+        "images_per_sec": 716.8887847231631,
+        "batch_size": 1
+      },
+      "wall_time": 7.249792098999023
+    },
+    {
+      "config": {
+        "name": "partial (layer4+)",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "layer4+",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 32,
+        "head_lr": 0.001,
+        "backbone_lr": 0.0001,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "layer4",
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 8394754,
+        "frozen": 2782784,
+        "trainable_pct": 75.10378403544681
+      },
+      "lr_groups": {
+        "layer4": 0.0001,
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.42483290297086124,
+          0.1095009010101928,
+          0.052367771532936175,
+          0.03165540941914574,
+          0.009715660658405453,
+          0.009420872238449386
+        ],
+        "train_acc": [
+          0.819672131147541,
+          0.9754098360655737,
+          0.9877049180327869,
+          0.9959016393442623,
+          1.0,
+          1.0
+        ],
+        "val_loss": [
+          0.39159970725673476,
+          0.2799242478764914,
+          0.22387227250470054,
+          0.20059216392585655,
+          0.20578854253479079,
+          0.19845736299464906
+        ],
+        "val_acc": [
+          0.8104575163398693,
+          0.8823529411764706,
+          0.9215686274509803,
+          0.9477124183006536,
+          0.934640522875817,
+          0.9477124183006536
+        ],
+        "lrs": [
+          [
+            0.0001,
+            0.001
+          ],
+          [
+            0.0001,
+            0.001
+          ],
+          [
+            0.0001,
+            0.001
+          ],
+          [
+            0.0001,
+            0.001
+          ],
+          [
+            0.0001,
+            0.001
+          ],
+          [
+            0.0001,
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          4.280909328249765,
+          1.9887044316916862,
+          1.4729692679643493,
+          1.3802875741508065,
+          0.43421180527689707,
+          0.4547236747993895
+        ],
+        "epoch_times": [
+          1.3724088668823242,
+          1.2581660747528076,
+          1.2602150440216064,
+          1.2864267826080322,
+          1.2327539920806885,
+          1.2563261985778809
+        ],
+        "trainable_at_epoch": [
+          [
+            "layer4",
+            "head"
+          ],
+          [
+            "layer4",
+            "head"
+          ],
+          [
+            "layer4",
+            "head"
+          ],
+          [
+            "layer4",
+            "head"
+          ],
+          [
+            "layer4",
+            "head"
+          ],
+          [
+            "layer4",
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.9477124183006536,
+        "best_epoch": 3,
+        "total_time": 7.66629695892334,
+        "overfit_gap": 0.05228758169934644
+      },
+      "evaluation": {
+        "accuracy": 0.9477124183006536,
+        "loss": 0.19845736299464906,
+        "per_class_acc": {
+          "ants": 0.9285714285714286,
+          "bees": 0.963855421686747
+        },
+        "confusion": [
+          [
+            65,
+            5
+          ],
+          [
+            3,
+            80
+          ]
+        ],
+        "top_k": {
+          "1": 0.9477124183006536
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0348191132191596
+      },
+      "bn_stat_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.1753724641445827
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.8828564643859863,
+        "cosine_distance": 0.1171435356140137,
+        "norm_ratio": 0.7801688432693481
+      },
+      "latency": {
+        "median_ms": 1.3552500022342429,
+        "p90_ms": 1.6062871989561245,
+        "images_per_sec": 737.8712402519213,
+        "batch_size": 1
+      },
+      "wall_time": 8.83932900428772
+    },
+    {
+      "config": {
+        "name": "full (naive LR)",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "all",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 32,
+        "head_lr": 0.001,
+        "backbone_lr": 0.001,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "stem",
+        "layer1",
+        "layer2",
+        "layer3",
+        "layer4",
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 11177538,
+        "frozen": 0,
+        "trainable_pct": 100.0
+      },
+      "lr_groups": {
+        "stem": 0.001,
+        "layer1": 0.001,
+        "layer2": 0.001,
+        "layer3": 0.001,
+        "layer4": 0.001,
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.5734371435446818,
+          0.4378941972724727,
+          0.28785237034813305,
+          0.309767521551398,
+          0.1455474249163612,
+          0.09002675409199762
+        ],
+        "train_acc": [
+          0.7827868852459017,
+          0.8319672131147541,
+          0.8975409836065574,
+          0.8811475409836066,
+          0.9426229508196722,
+          0.9672131147540983
+        ],
+        "val_loss": [
+          1.8254065770728916,
+          3.5521843140226563,
+          2.6671147899690015,
+          1.4111843763613234,
+          0.8276832820543276,
+          0.5009988012656666
+        ],
+        "val_acc": [
+          0.8300653594771242,
+          0.738562091503268,
+          0.7189542483660131,
+          0.7712418300653595,
+          0.8300653594771242,
+          0.8366013071895425
+        ],
+        "lrs": [
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ],
+          [
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001,
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          10.450484447406087,
+          7.93046983190257,
+          4.358606034984218,
+          3.9880295266876864,
+          1.7483087941935502,
+          2.182588285943305
+        ],
+        "epoch_times": [
+          1.64150071144104,
+          1.6604809761047363,
+          1.6077568531036377,
+          1.6473662853240967,
+          1.6393351554870605,
+          1.6055428981781006
+        ],
+        "trainable_at_epoch": [
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.8366013071895425,
+        "best_epoch": 5,
+        "total_time": 9.801982879638672,
+        "overfit_gap": 0.13061180756455582
+      },
+      "evaluation": {
+        "accuracy": 0.8366013071895425,
+        "loss": 0.5009988012656666,
+        "per_class_acc": {
+          "ants": 0.8285714285714286,
+          "bees": 0.8433734939759037
+        },
+        "confusion": [
+          [
+            58,
+            12
+          ],
+          [
+            13,
+            70
+          ]
+        ],
+        "top_k": {
+          "1": 0.8366013071895425
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.03803618366713018,
+        "layer1": 0.11414524408463558,
+        "layer2": 0.1695859999611302,
+        "layer3": 0.24858635139126586,
+        "layer4": 0.25806522169689616
+      },
+      "bn_stat_drift": {
+        "stem": 0.5491555902473444,
+        "layer1": 0.2833911151991838,
+        "layer2": 0.42195941411289756,
+        "layer3": 0.353855269206535,
+        "layer4": 0.8322364008703105
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.5000767529010772,
+        "cosine_distance": 0.4999232470989228,
+        "norm_ratio": 0.6335989356040954
+      },
+      "latency": {
+        "median_ms": 1.4335834930534475,
+        "p90_ms": 1.7237375053809953,
+        "images_per_sec": 697.552674710323,
+        "batch_size": 1
+      },
+      "wall_time": 10.976866245269775
+    },
+    {
+      "config": {
+        "name": "full (safe LR)",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "all",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 32,
+        "head_lr": 0.001,
+        "backbone_lr": 1e-05,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 1,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "stem",
+        "layer1",
+        "layer2",
+        "layer3",
+        "layer4",
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 11177538,
+        "frozen": 0,
+        "trainable_pct": 100.0
+      },
+      "lr_groups": {
+        "stem": 1e-05,
+        "layer1": 1e-05,
+        "layer2": 1e-05,
+        "layer3": 1e-05,
+        "layer4": 1e-05,
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.6614825618071635,
+          0.44441893061653515,
+          0.2921376697352675,
+          0.2265314318117548,
+          0.14737852723872075,
+          0.12050262875244265
+        ],
+        "train_acc": [
+          0.6352459016393442,
+          0.8360655737704918,
+          0.9221311475409836,
+          0.9262295081967213,
+          0.9754098360655737,
+          0.9713114754098361
+        ],
+        "val_loss": [
+          0.5230582251268274,
+          0.3520220210349638,
+          0.28550147036321805,
+          0.2539956365145889,
+          0.23505357823340722,
+          0.2312899900028129
+        ],
+        "val_acc": [
+          0.7254901960784313,
+          0.8758169934640523,
+          0.9019607843137255,
+          0.9150326797385621,
+          0.9281045751633987,
+          0.934640522875817
+        ],
+        "lrs": [
+          [
+            5e-06,
+            5e-06,
+            5e-06,
+            5e-06,
+            5e-06,
+            0.0005
+          ],
+          [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            0.001
+          ],
+          [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            0.001
+          ],
+          [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            0.001
+          ],
+          [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            0.001
+          ],
+          [
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            1e-05,
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          6.655406683459508,
+          5.058657777949248,
+          4.189477914781185,
+          4.415379987961688,
+          3.095277670784764,
+          3.0729838498020703
+        ],
+        "epoch_times": [
+          1.6928277015686035,
+          1.6154370307922363,
+          1.6004230976104736,
+          1.6397509574890137,
+          1.6169228553771973,
+          1.5891499519348145
+        ],
+        "trainable_at_epoch": [
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ],
+          [
+            "stem",
+            "layer1",
+            "layer2",
+            "layer3",
+            "layer4",
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.934640522875817,
+        "best_epoch": 5,
+        "total_time": 9.754511594772339,
+        "overfit_gap": 0.036670952534019086
+      },
+      "evaluation": {
+        "accuracy": 0.934640522875817,
+        "loss": 0.2312899900028129,
+        "per_class_acc": {
+          "ants": 0.9428571428571428,
+          "bees": 0.927710843373494
+        },
+        "confusion": [
+          [
+            66,
+            4
+          ],
+          [
+            6,
+            77
+          ]
+        ],
+        "top_k": {
+          "1": 0.934640522875817
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0005333460576609277,
+        "layer1": 0.001570289512838865,
+        "layer2": 0.002215897056184892,
+        "layer3": 0.0033709543569465546,
+        "layer4": 0.004631125822356572
+      },
+      "bn_stat_drift": {
+        "stem": 0.46317484999525754,
+        "layer1": 0.0656719283905449,
+        "layer2": 0.13332815623916638,
+        "layer3": 0.06932623082795022,
+        "layer4": 0.17350221637193636
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.8126420497894287,
+        "cosine_distance": 0.18735795021057133,
+        "norm_ratio": 0.7551550149917603
+      },
+      "latency": {
+        "median_ms": 1.319916504144203,
+        "p90_ms": 1.3431628030957654,
+        "images_per_sec": 757.6236806345354,
+        "batch_size": 1
+      },
+      "wall_time": 10.917082071304321
+    }
+  ]
+}

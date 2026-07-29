@@ -1,0 +1,80 @@
+{
+  "name": "data_size_sweep",
+  "environment": {
+    "torch": "2.13.0",
+    "device": "mps (Apple Silicon GPU)",
+    "threads": 10
+  },
+  "data": {
+    "hymenoptera": [
+      {
+        "images_per_class": 5,
+        "n_train": 10,
+        "val_acc": 0.8169934749603271,
+        "centroid_acc": 1.0
+      },
+      {
+        "images_per_class": 10,
+        "n_train": 20,
+        "val_acc": 0.9019607901573181,
+        "centroid_acc": 1.0
+      },
+      {
+        "images_per_class": 25,
+        "n_train": 50,
+        "val_acc": 0.915032684803009,
+        "centroid_acc": 0.9800000190734863
+      },
+      {
+        "images_per_class": 50,
+        "n_train": 100,
+        "val_acc": 0.9215686321258545,
+        "centroid_acc": 0.9800000190734863
+      },
+      {
+        "images_per_class": 100,
+        "n_train": 200,
+        "val_acc": 0.9281045794487,
+        "centroid_acc": 0.9649999737739563
+      }
+    ],
+    "eurosat": [
+      {
+        "images_per_class": 5,
+        "n_train": 50,
+        "val_acc": 0.737333357334137,
+        "centroid_acc": 0.9200000166893005
+      },
+      {
+        "images_per_class": 10,
+        "n_train": 100,
+        "val_acc": 0.7915555834770203,
+        "centroid_acc": 0.9100000262260437
+      },
+      {
+        "images_per_class": 25,
+        "n_train": 250,
+        "val_acc": 0.8474074006080627,
+        "centroid_acc": 0.871999979019165
+      },
+      {
+        "images_per_class": 50,
+        "n_train": 500,
+        "val_acc": 0.873629629611969,
+        "centroid_acc": 0.8619999885559082
+      },
+      {
+        "images_per_class": 100,
+        "n_train": 1000,
+        "val_acc": 0.8826666474342346,
+        "centroid_acc": 0.8320000171661377
+      },
+      {
+        "images_per_class": 200,
+        "n_train": 2000,
+        "val_acc": 0.8976296186447144,
+        "centroid_acc": 0.8109999895095825
+      }
+    ]
+  }
+}

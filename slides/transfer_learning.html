@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transfer Learning — C7-W1-S2</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reset.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/theme/black.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/monokai.css">
+<style>
+:root{
+  --bg:#0f172a; --bg2:#1e293b; --fg:#e2e8f0; --muted:#94a3b8;
+  --frozen:#64748b; --hot:#f97316; --good:#10b981; --bad:#ef4444; --accent:#38bdf8;
+}
+.reveal{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+  font-size:30px;color:var(--fg)}
+.reveal .slides section{text-align:left}
+.reveal h1,.reveal h2,.reveal h3{color:#fff;text-transform:none;font-weight:700;letter-spacing:-.02em}
+.reveal h1{font-size:2.1em;line-height:1.1}
+.reveal h2{font-size:1.5em;margin-bottom:.5em}
+.reveal h3{font-size:1.1em;color:var(--accent)}
+.reveal section img{border:none;box-shadow:none;background:none}
+.reveal pre{width:100%;font-size:.52em;box-shadow:none;background:#0b1220;border-radius:10px;
+  border:1px solid #24344d}
+.reveal pre code{padding:16px 18px;max-height:520px;border-radius:10px}
+.reveal code{font-family:"SF Mono",ui-monospace,Menlo,monospace}
+.reveal table{font-size:.62em;border-collapse:collapse;width:100%}
+.reveal table th{background:#1e293b;color:#fff;padding:.4em .6em;border-bottom:2px solid #334155}
+.reveal table td{padding:.34em .6em;border-bottom:1px solid #1e293b}
+.reveal ul,.reveal ol{margin-left:1em}
+.reveal li{margin:.32em 0;line-height:1.35}
+.takeaway{background:linear-gradient(135deg,#1e3a5f,#1e293b);border-left:6px solid var(--accent);
+  padding:.7em 1em;border-radius:0 12px 12px 0;font-size:.85em}
+.warn{background:#3f1d1d;border-left:6px solid var(--bad);padding:.6em 1em;border-radius:0 12px 12px 0;
+  font-size:.8em}
+.win{background:#12312a;border-left:6px solid var(--good);padding:.6em 1em;border-radius:0 12px 12px 0;
+  font-size:.8em}
+.muted{color:var(--muted);font-size:.72em}
+.big{font-size:2.6em;font-weight:800;color:var(--accent);line-height:1}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1.1em;align-items:start}
+.card{background:var(--bg2);border-radius:12px;padding:.7em .9em;font-size:.74em;
+  border:1px solid #334155}
+.good{color:var(--good);font-weight:700}
+.bad{color:var(--bad);font-weight:700}
+.hot{color:var(--hot);font-weight:700}
+.reveal .slide-number{font-size:14px}
+.matrix{font-size:.6em;border-collapse:collapse;width:100%}
+.matrix td,.matrix th{border:1px solid #334155;padding:.5em .6em;vertical-align:top}
+.matrix th{background:#1e293b}
+.matrix .q{background:#152238}
+.q-here{color:var(--accent);font-weight:700;display:block;margin-top:.3em}
+</style>
+</head>
+<body>
+<div class="reveal"><div class="slides">
+<section>
+
+<h1>Transfer Learning</h1>
+<h3 style="margin-top:0">C7 · Week 1 · Session 2 &nbsp;·&nbsp; 120 minutes</h3>
+<div class="takeaway" style="margin-top:1.2em">
+<strong>The one takeaway:</strong><br>
+Pre-trained weights are a <em>fragile asset you are borrowing</em>.
+What you freeze, how fast you learn, and when you stop either preserve them
+or destroy them — downloading the model is the easy part.
+</div>
+<p class="muted" style="margin-top:1.2em">
+30 min fundamentals · 60 min guided practice · 30 min full fine-tuning<br>
+Every number in this deck was measured on mps (Apple Silicon GPU) — see <code>data/results/</code>
+</p>
+
+<aside class="notes">
+Set the frame immediately: this session is NOT 'how to download a pretrained model'.
+It is about the three decisions that determine whether the borrowed weights survive.
+Say the takeaway now; you will repeat it twice more (after the collapse demo, and at the end).
+Point out that every number is measured and reproducible — no slideware numbers.
+</aside>
+</section>
+<section>
+
+<h2>Where we're going</h2>
+<table class=""><thead><tr><th></th><th>Block</th><th>Mode</th><th>Min</th></tr></thead><tbody><tr><td>1</td><td>Transfer learning fundamentals — motivation & workflow</td><td>Conceptual</td><td>30</td></tr><tr><td>2</td><td><strong>Partial retraining</strong> — freeze backbone, train head</td><td><strong>Guided practice</strong></td><td><strong>60</strong></td></tr><tr><td>3</td><td>Full fine-tuning — when, and how to do it safely</td><td>Demonstration</td><td>30</td></tr></tbody></table>
+<p style="margin-top:1em">The through-line is a single question, asked at every decision:</p>
+<div class="warn"><strong>"What happens if you get this decision wrong?"</strong><br>
+<span class="muted">Every choice today has a specific, demonstrable failure mode. We will trigger several of them on purpose.</span></div>
+
+<aside class="notes">
+Flag that the 60-minute middle block is hands-on — laptops open, notebooks 03 and 04.
+Blocks 1 and 3 they can watch.
+</aside>
+</section>
+<section>
+
+<h2>The problem</h2>
+<p>You have <strong>244 photographs</strong> of ants and bees. You want a classifier.</p>
+<p>ResNet-18 has <strong>11,177,538 parameters</strong>.</p>
+<div class="warn" style="margin-top:.8em">
+Fitting 11.2M parameters to 244 images is not a hard problem — it is an
+<strong>ill-posed</strong> one. There are vastly more ways to memorise 244 images
+than there are ways to recognise an ant.
+</div>
+<div class="grid2" style="margin-top:1em">
+<div class="card"><strong>Data</strong><br>ImageNet: 1.28M labelled images.<br>You: 244.</div>
+<div class="card"><strong>Compute</strong><br>ResNet-50 on ImageNet from scratch:<br>days of GPU time.</div>
+</div>
+
+<aside class="notes">
+Ask the room: 'who has trained a CNN from scratch on a few hundred images? What happened?'
+You will hear 'it overfit instantly'. That is the setup for the next slide.
+</aside>
+</section>
+<section>
+
+<h2>The insight</h2>
+<p>Those 11.2M parameters are <strong>not really about ImageNet classes.</strong></p>
+<p>They are about <span class="hot">edges, textures, shapes, object parts</span> —
+visual structure common to nearly all natural images.</p>
+<div class="win" style="margin-top:1em">
+Somebody already paid the 1.28M-image bill to learn them.<br>
+<strong>Transfer learning is borrowing that result, deliberately.</strong>
+</div>
+<pre><code class="language-text">   image ──▶ [ BACKBONE ] ──▶ feature vector ──▶ [ HEAD ] ──▶ scores
+              conv layers        512 numbers       1 linear
+             "what structure                        layer
+              is present?"                     "which of MY classes?"
+
+              ↑ REUSABLE                        ↑ NEVER reusable
+                                                  (hard-wired to 1000
+                                                   ImageNet classes)</code></pre>
+
+<aside class="notes">
+This diagram is the anchor for the whole session. Every recipe starts the same way:
+keep the backbone, throw away the head. What differs is only how much of the backbone
+you then let change.
+</aside>
+</section>
+<section>
+
+<h2>✋ Predict before you run</h2>
+<p>Two ResNet-18s. Same 244 images, same 6 epochs, same learning rate.</p>
+<div class="grid2">
+<div class="card"><strong>Model A — from scratch</strong><br>
+random weights, trains <strong>everything</strong><br>
+<span class="hot">11,177,538 trainable</span></div>
+<div class="card"><strong>Model B — frozen backbone</strong><br>
+ImageNet weights, trains <strong>only a new head</strong><br>
+<span class="hot">1,026 trainable</span></div>
+</div>
+<p style="margin-top:1.2em"><strong>Write down both accuracies before the next slide.</strong></p>
+<p class="muted">Model B trains 10,000× fewer parameters. How close can it possibly get?</p>
+
+<aside class="notes">
+DO NOT SKIP THIS. Make them commit out loud or on paper. Ask for a show of hands:
+'who thinks the from-scratch model wins?' Usually a third of the room. That wrongness
+is what makes the next slide land.
+</aside>
+</section>
+<section>
+
+<h2>The answer</h2>
+<table class=""><thead><tr><th>Strategy</th><th>Trainable params</th><th>% of model</th><th>Val accuracy</th></tr></thead><tbody><tr><td>from scratch</td><td>11,177,538</td><td>100%</td><td><span class='bad'>0.6601</span></td></tr><tr><td>frozen backbone</td><td>1,026</td><td>0.009%</td><td><span class='good'>0.9150</span></td></tr></tbody></table>
+<div class="win" style="margin-top:1em">
+The frozen model wins by <strong>25.5 accuracy points</strong>
+while training <strong>0.009%</strong> of the parameters.
+</div>
+<p style="margin-top:.9em">The model allowed to change <em>almost nothing</em> beat the model
+allowed to change <em>everything</em> — not because it had more capacity. It had less.
+<strong>Because it started from a better place.</strong></p>
+<p class="muted">hymenoptera, 244 train / 153 val, 6 epochs, seed 42</p>
+
+<aside class="notes">
+This is the motivating result. Land it slowly.
+The trap it kills: 'more trainable parameters = better model'. Capacity is only useful
+when you have data to constrain it.
+Numbers: scratch 0.6601, frozen 0.9150.
+</aside>
+</section>
+<section>
+
+<h2>The backbone is a hierarchy, not a blob</h2>
+<div class="grid2">
+<div>
+<svg viewBox="0 0 260 330" width="230" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="10" width="220" height="40" rx="7" fill="#f97316"/><text x="130" y="36" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">head 🔥</text><rect x="20" y="58" width="220" height="40" rx="7" fill="#475569"/><text x="130" y="84" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">layer4 ❄️</text><rect x="20" y="106" width="220" height="40" rx="7" fill="#475569"/><text x="130" y="132" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">layer3 ❄️</text><rect x="20" y="154" width="220" height="40" rx="7" fill="#475569"/><text x="130" y="180" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">layer2 ❄️</text><rect x="20" y="202" width="220" height="40" rx="7" fill="#475569"/><text x="130" y="228" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">layer1 ❄️</text><rect x="20" y="250" width="220" height="40" rx="7" fill="#475569"/><text x="130" y="276" text-anchor="middle" fill="#fff" font-size="16" font-family="system-ui" font-weight="600">stem ❄️</text>
+  <text x="130" y="322" text-anchor="middle" fill="#94a3b8" font-size="12" font-family="system-ui">input enters at the bottom</text>
+</svg>
+</div>
+<div>
+<table class=""><thead><tr><th>Group</th><th>Params</th><th>Learns</th></tr></thead><tbody><tr><td>stem</td><td>9,536</td><td>edges, colour</td></tr><tr><td>layer1</td><td>147,968</td><td>simple texture</td></tr><tr><td>layer2</td><td>525,568</td><td>texture combos</td></tr><tr><td>layer3</td><td>2,099,712</td><td>object parts</td></tr><tr><td><strong>layer4</strong></td><td><strong>8,393,728</strong></td><td>class-specific</td></tr><tr><td>head</td><td>1,026</td><td>YOUR classes</td></tr></tbody></table>
+<p class="muted" style="margin-top:.6em"><strong>layer4 alone holds 75% of the network.</strong>
+Moving the freeze line one notch is never a small change.</p>
+</div>
+</div>
+
+<aside class="notes">
+Two points. (1) Depth ordering = general → specific. That is WHY the freeze line has meaning:
+it separates reusable from task-specific. (2) The parameter distribution is brutally
+non-linear — head→layer4+ jumps from 0.01% to 75%.
+</aside>
+</section>
+<section>
+
+<h2>What the first layer actually learned</h2>
+<p>ResNet-18's <code>conv1</code>: 64 filters of 7×7×3 — small enough to look at directly.</p>
+<div class="win">
+<strong>Oriented edge detectors and colour-opponent blobs.</strong>
+Nothing that looks like "dog" or "car".
+</div>
+<p style="margin-top:.8em">Learned <em>from</em> ImageNet, but nothing about them is
+<em>about</em> ImageNet. An edge is an edge in a satellite image, an X-ray, or a photo of an ant.</p>
+<p class="hot"><strong>This is the part you should essentially never retrain.</strong>
+Nothing task-specific to improve; plenty to break.</p>
+<p class="muted">Notebook 02 renders all 64. They look like the Gabor filters neuroscientists
+described in visual cortex decades before AlexNet — every network trained on natural images
+rediscovers them.</p>
+
+<aside class="notes">
+Show notebook 02's filter grid live if you have it open. The Gabor aside is worth 20 seconds —
+it reframes 'pretrained weights' as 'a rediscovery of general visual structure', which makes
+freezing feel principled rather than a trick.
+</aside>
+</section>
+<section>
+
+<h2>How much has the backbone already done for you?</h2>
+<p>Run every image through the <strong>frozen</strong> backbone. Assign each to the nearest
+class-mean feature vector. <strong>No training whatsoever.</strong></p>
+<table class=""><thead><tr><th>Dataset</th><th>Domain</th><th>Chance</th><th>Nearest-centroid acc</th><th>Lift over chance</th></tr></thead><tbody><tr><td>hymenoptera</td><td>near</td><td>0.50</td><td>0.9631</td><td><span class='good'>0.926</span></td></tr><tr><td>EuroSAT</td><td>far</td><td>0.10</td><td>0.8110</td><td><span class='bad'>0.790</span></td></tr></tbody></table>
+<div class="takeaway" style="margin-top:.8em">
+Compare <strong>lift</strong>, not raw accuracy — 0.81 on 10 classes
+is a very different result from 0.96 on 2.
+</div>
+<p class="muted">30 seconds, zero training. This tells you which half of the decision matrix you are in.</p>
+
+<aside class="notes">
+This is the cheapest diagnostic in the session and the one they are most likely to actually
+use at work. Emphasise the chance-normalisation point — comparing raw accuracies across
+datasets with different class counts is a classic error.
+</aside>
+</section>
+<section>
+
+<h2>Two datasets, chosen to disagree</h2>
+<div class="grid2">
+<div class="card"><strong>Hymenoptera</strong> — ants vs bees<br>
+244 train images, 2 classes<br><br>
+<span class="good">NEAR domain.</span> ImageNet <em>contains</em> ant and bee classes.
+The backbone was explicitly trained to separate these concepts.</div>
+<div class="card"><strong>EuroSAT</strong> — Sentinel-2 land cover<br>
+2,000 train images, 10 classes, 64×64 px<br><br>
+<span class="bad">FAR domain.</span> Overhead satellite tiles share almost nothing with
+ground-level photos — <em>and</em> 64px vs the 224px the backbone expects.
+<strong>Two shifts: content and resolution.</strong></div>
+</div>
+<p style="margin-top:1em">Same recipe on both. <strong>Watch the verdict flip.</strong></p>
+
+<aside class="notes">
+Stress the resolution shift — people think 'domain' means only content. Sensor, framing and
+resolution all count, and EuroSAT has several at once.
+</aside>
+</section>
+<section>
+
+<h2>The freeze line is a dial</h2>
+<table class=""><thead><tr><th>spec</th><th>trains</th><th>ResNet-18 trainable</th></tr></thead><tbody><tr><td><code>"head"</code></td><td>classifier only</td><td>1,026 (0.009%)</td></tr><tr><td><code>"layer4+"</code></td><td>deepest block + head</td><td>8,394,754 (75.1%)</td></tr><tr><td><code>"layer3+"</code></td><td>last two blocks + head</td><td>10,494,466 (93.9%)</td></tr><tr><td><code>"all"</code></td><td>everything</td><td>11,177,538 (100%)</td></tr></tbody></table>
+<pre><code class="language-python">for p in model.parameters():
+    p.requires_grad = False              # 1. freeze EVERYTHING first
+model.fc = nn.Linear(512, num_classes)   # 2. then attach a NEW head
+                                         #    (new layers default to trainable ✓)</code></pre>
+<div class="warn">Reverse those two lines and you freeze the head too.<br>
+<strong>No error. Loss never moves. Chance accuracy.</strong></div>
+
+<aside class="notes">
+The ordering bug is worth acting out. It is not contrived — it is what you get whenever you
+freeze in one cell then re-run an earlier cell that rebuilds the head. Which in notebooks
+happens constantly.
+</aside>
+</section>
+<section>
+
+<h2>The only honest detector</h2>
+<pre><code class="language-python">from transfer_learning import models
+models.print_trainable_summary(model, "frozen backbone")
+
+# [frozen backbone] total=11,177,538  trainable=1,026 (0.0%)  frozen=11,176,512
+# [frozen backbone] trainable top-level modules: fc</code></pre>
+<div class="takeaway">
+<code>requires_grad = False</code> <strong>never raises</strong>.<br>
+The parameter count is the only thing that tells you the truth.
+</div>
+<p style="margin-top:.8em">Print it after <em>every</em> freezing decision. If you meant to train
+only the head and it says 11.2M trainable, your freeze did not take effect.</p>
+
+<aside class="notes">
+Make this a habit they leave with. It costs one line and catches the single most common
+silent failure in transfer learning.
+</aside>
+</section>
+<section>
+
+<h2>You froze every parameter. Is the backbone frozen?</h2>
+<div class="warn"><strong>No.</strong> BatchNorm's <code>running_mean</code> / <code>running_var</code>
+are <strong>buffers, not parameters</strong>. <code>requires_grad</code> does not apply to them.
+In train mode they update on <em>every forward pass</em> — no gradient involved.</div>
+<p style="margin-top:.8em">Identical frozen-backbone runs, differing only in whether BN stats were frozen:</p>
+<table class=""><thead><tr><th>Dataset</th><th>BN frozen</th><th>BN adapting</th><th>Δ</th></tr></thead><tbody><tr><td>hymenoptera (near)</td><td>0.9020</td><td>0.9216</td><td>+2.0 pts</td></tr><tr><td>EuroSAT (far)</td><td>0.6760</td><td>0.8490</td><td><span class='good'>+17.3 pts</span></td></tr></tbody></table>
+<div class="takeaway">Adapting BN stats is <strong>free domain adaptation</strong> — no trainable
+parameters, no gradient. It helped on <strong>both</strong> datasets here.<br>
+The danger isn't that it's bad. It's that it's <strong>invisible</strong>: same parameter count,
+a different model, a "frozen baseline" that isn't frozen, and results that shift with batch size.</div>
+
+<aside class="notes">
+This slide reverses what most people expect, including what a lot of tutorials imply.
+Measured here: on the far domain, letting stats adapt gained +17.3 points.
+The lesson is not 'always freeze BN'. It is 'BN stats are a DECISION you must make explicitly,
+and your parameter count will not tell you which way you chose'.
+Also: if your 'frozen baseline' has adapting BN, it is not a clean baseline.
+</aside>
+</section>
+<section>
+
+<h2>The same five strategies, two datasets</h2>
+<table class=""><thead><tr><th>Strategy</th><th>hymenoptera<br><span class='muted'>near · 244 imgs</span></th><th>EuroSAT<br><span class='muted'>far · 2,000 imgs</span></th></tr></thead><tbody><tr><td>from scratch</td><td>0.6601</td><td>0.7190</td></tr><tr><td>frozen (head)</td><td><span class='good'>0.9150</span></td><td><span class='bad'>0.6940</span></td></tr><tr><td>partial (layer4+)</td><td><span class='good'>0.9477</span></td><td>0.8400</td></tr><tr><td>full (naive LR)</td><td><span class='bad'>0.8366</span></td><td>0.8830</td></tr><tr><td>full (safe LR)</td><td>0.9346</td><td><span class='good'>0.9180</span></td></tr></tbody></table>
+<div class="warn" style="margin-top:.7em">
+<strong>Everything inverts.</strong> On the near domain, freezing wins and naive full
+fine-tuning lands <strong>below</strong> it. On the far domain, freezing is the
+<strong>worst</strong> transfer strategy — beaten even by training from scratch.
+</div>
+
+<aside class="notes">
+THE central slide of the session. Walk the columns one at a time.
+Near: frozen 0.915 beats naive-full 0.837.
+Far: frozen 0.694 is beaten by scratch 0.719.
+The lesson is NOT 'freeze' or 'fine-tune'. The same naive setting is catastrophic in one
+regime and nearly optimal in the other. That is why you need a decision procedure.
+</aside>
+</section>
+<section>
+
+<h2>Catastrophic forgetting, mechanically</h2>
+<pre><code class="language-text">1. You attach a randomly initialised head.
+2. Its predictions are garbage → the loss is at its maximum.
+3. Backprop produces LARGE gradients — large because the HEAD is
+   random, not because the backbone is wrong.
+4. Those gradients flow back into the backbone.
+5. At a head-sized learning rate (1e-3), the backbone takes large
+   steps AWAY from features that took 1.28M images to learn.
+6. By the time the head is sensible, the features underneath it
+   have been overwritten with noise.</code></pre>
+<div class="warn">The damage happens in the <strong>first few dozen steps</strong> —
+before the model has learned anything about your task.<br>
+<span class="muted">Every safeguard is aimed at that window.</span></div>
+
+<aside class="notes">
+Step 3 is the crux and the part people miss: the gradient is large because of the HEAD,
+but it lands on the BACKBONE. That asymmetry is the entire justification for
+discriminative learning rates.
+</aside>
+</section>
+<section>
+
+<h2>One knob: the backbone learning rate</h2>
+<p class="muted">hymenoptera · backbone fully unfrozen · head LR fixed at 1e-3 · only the backbone LR varies</p>
+<table class=""><thead><tr><th>backbone LR</th><th>Val accuracy</th><th>Feature drift</th><th></th></tr></thead><tbody><tr><td><code>0.01</code></td><td><span class='bad'>0.4902</span></td><td>0.472</td><td>below frozen baseline</td></tr><tr><td><code>0.001</code></td><td><span class='bad'>0.8366</span></td><td>0.500</td><td>below frozen baseline</td></tr><tr><td><code>0.0001</code></td><td><span class='good'>0.9412</span></td><td>0.250</td><td>beats frozen baseline</td></tr><tr><td><code>1e-05</code></td><td><span class='good'>0.9346</span></td><td>0.188</td><td>beats frozen baseline</td></tr><tr><td><code>1e-06</code></td><td><span class='good'>0.9150</span></td><td>0.188</td><td>beats frozen baseline</td></tr></tbody></table>
+<p style="margin-top:.6em">Frozen baseline: <strong>0.9150</strong>. Chance: 0.50.</p>
+<div class="warn">At <code>1e-2</code> the model lands at <strong>0.4902</strong> —
+a 2-class problem at chance. <strong>The network was destroyed.</strong></div>
+
+<aside class="notes">
+Walk down the table. Three things to name:
+1. At 1e-2 — total destruction, at chance on a binary problem.
+2. At 1e-3 (the NAIVE default, same as the head) — BELOW the frozen baseline. Unfreezing lost accuracy.
+3. At 1e-6 — converges back to the frozen baseline, exactly as expected: a backbone that
+   barely moves IS a frozen backbone.
+The optimum is 1e-4, a factor of 10 below the head. Accuracy peaks where drift is MODERATE.
+</aside>
+</section>
+<section>
+
+<h2>Feature drift is not good or bad</h2>
+<table class=""><thead><tr><th></th><th>hymenoptera (near)</th><th>EuroSAT (far)</th></tr></thead><tbody><tr><td>frozen</td><td>drift 0.000 → acc 0.9150</td><td>drift 0.000 → acc 0.6940</td></tr><tr><td>full (naive LR)</td><td>drift 0.500 → acc <span class='bad'>0.8366</span></td><td>drift 0.626 → acc <span class='good'>0.8830</span></td></tr></tbody></table>
+<div class="takeaway" style="margin-top:.9em">
+Near domain: <strong>high drift = failure.</strong> The features were fine; you overwrote them.<br>
+Far domain: <strong>high drift = success.</strong> The features were wrong; rewriting was the job.
+</div>
+<p style="margin-top:.7em">The question is never "did the backbone change?"<br>
+It is always <strong>"did the features <em>need</em> to change?"</strong></p>
+
+<aside class="notes">
+This slide prevents the wrong lesson from slide 16. Someone will otherwise leave believing
+'drift bad, minimise drift'. Drift is a measurement, not a target.
+</aside>
+</section>
+<section>
+
+<h2>Two failures that look identical</h2>
+<p>"My fine-tuned model scored worse than I hoped." Two causes. <strong>Opposite fixes.</strong></p>
+<table class=""><thead><tr><th></th><th>Overfitting</th><th>Catastrophic forgetting</th></tr></thead><tbody><tr><td>Signature</td><td>large train/val gap<br><strong>LOW</strong> drift</td><td>below frozen baseline<br><strong>HIGH</strong> drift</td></tr><tr><td>Cause</td><td>capacity ≫ data</td><td>updates destroyed features</td></tr><tr><td>Fix</td><td>freeze <em>more</em>, augment,<br>early stop, weight decay</td><td>backbone LR ÷100, warmup,<br>gradual unfreezing</td></tr></tbody></table>
+<div class="takeaway">You cannot tell them apart from the accuracy number.
+<strong>Measure drift.</strong></div>
+
+<aside class="notes">
+The practical failure here is applying the overfitting fix (dropout, augmentation) to a
+forgetting problem whose real cause is a 1e-3 learning rate on a pretrained backbone.
+Nothing improves, because you treated a different disease.
+evaluate.diagnose() implements this decision tree.
+</aside>
+</section>
+<section>
+
+<h2>The safeguards</h2>
+<table class=""><thead><tr><th>Safeguard</th><th>The failure it prevents</th></tr></thead><tbody><tr><td><strong>Discriminative LRs</strong></td><td>head-sized gradients reaching the backbone</td></tr><tr><td><strong>LR warmup</strong></td><td>the first, largest, least-informed steps at full LR</td></tr><tr><td><strong>Layer-wise LR decay</strong></td><td>disturbing early layers — the most general features</td></tr><tr><td><strong>Gradual unfreezing</strong></td><td>exposing the backbone before the head has settled</td></tr><tr><td><strong>Early stopping + restore-best</strong></td><td>shipping an overfit final epoch</td></tr><tr><td><strong>Gradient clipping</strong></td><td>one bad batch producing an enormous update</td></tr></tbody></table>
+<pre><code class="language-python">optimizer = AdamW([
+    {"params": head_params,     "lr": 1e-3},   # random → learn fast
+    {"params": backbone_params, "lr": 1e-5},   # excellent → barely move
+])</code></pre>
+
+<aside class="notes">
+Note what is NOT on this list: freezing BatchNorm statistics. That is a decision, not a
+safeguard — it helped on the far domain. Do not let it become cargo cult.
+</aside>
+</section>
+<section>
+
+<h2>Does <em>order</em> alone rescue a bad learning rate?</h2>
+<p class="muted">10 epochs · head → +layer4 (ep 4) → +layer3 (ep 7) · same data and seed</p>
+<table class=""><thead><tr><th>Run</th><th>backbone LR</th><th>final</th><th>best</th><th>best epoch</th><th>drift</th></tr></thead><tbody><tr><td>all-at-once</td><td>1e-3</td><td>0.6275</td><td>0.8366</td><td>6</td><td>0.515</td></tr><tr><td>gradual</td><td>1e-3</td><td><span class='bad'>0.6863</span></td><td>0.8824</td><td><span class='bad'>3</span></td><td>0.488</td></tr><tr><td>gradual + discriminative LR</td><td><strong>1e-5</strong></td><td><span class='good'>0.8366</span></td><td><span class='good'>0.8889</span></td><td>4</td><td><span class='good'>0.005</span></td></tr></tbody></table>
+<div class="warn" style="margin-top:.7em">
+<strong>No.</strong> The gradual run's best epoch is
+<strong>3</strong> — <em>before its first unfreeze</em>,
+while still training the head alone. At a 1e-3 backbone LR, unfreezing never helped at any point.
+</div>
+<div class="takeaway">Gradual unfreezing is a <strong>complement to a correct learning rate,
+not a substitute</strong>. It controls <em>when</em> the backbone is exposed; the LR controls
+<em>how hard it is hit</em>. Get the LR wrong and ordering only postpones the damage.</div>
+
+<aside class="notes">
+This slide deliberately kills a plausible intuition, so give it a moment.
+The hope: 'if the damage is about timing, fix the timing.' Measured: it isn't enough.
+Key evidence to point at: the gradual-naive run's BEST epoch is 3,
+which is before any unfreeze happened. Every unfreeze after that made it worse.
+In the notebook, show the val_loss column — it explodes by orders of magnitude after each
+unfreeze while TRAIN accuracy keeps climbing. That divergence is forgetting, visible live.
+Third row is the payoff: same schedule, backbone LR 100x lower → stable, and drift 0.005,
+i.e. the backbone was essentially preserved.
+Also note every run peaked before its final epoch — that is the restore_best argument in one table.
+</aside>
+</section>
+<section>
+
+<h2>The other axis: how much data?</h2>
+<p class="muted">EuroSAT · frozen backbone · accuracy vs images per class</p>
+<table class=""><thead><tr><th>imgs/class</th><th>5</th><th>10</th><th>25</th><th>50</th><th>100</th><th>200</th></tr></thead><tbody><tr><td>val acc</td><td>0.737</td><td>0.792</td><td>0.847</td><td>0.874</td><td>0.883</td><td>0.898</td></tr></tbody></table>
+<div class="takeaway" style="margin-top:1em">
+The curve climbs, then <strong>flattens</strong>. Past the plateau, more data cannot help —
+the limit is no longer how well you can fit a linear head, it is that
+<strong>the features do not encode what separates your classes.</strong>
+</div>
+<p style="margin-top:.7em"><strong>A flattening frozen-accuracy curve is your empirical signal
+to unfreeze.</strong> Not a hunch — a plateau you can point at.</p>
+
+<aside class="notes">
+This gives them a concrete, defensible trigger for escalating from frozen to fine-tuned.
+It is the answer to 'how do I know when freezing isn't enough any more?'
+</aside>
+</section>
+<section>
+
+<h2>The decision framework</h2>
+<table class="matrix">
+<tr><th></th><th>SMALL dataset</th><th>LARGE dataset</th></tr>
+<tr><th>NEAR domain<br><span class="muted">ImageNet-like</span></th>
+<td class="q"><strong>Freeze the backbone.</strong><br>Train the head only.<br>Linear probe is enough.
+<span class="q-here">← ants/bees (0.915 frozen)</span></td>
+<td class="q">Fine-tune <code>layer4+</code>.<br>Discriminative LRs (head 10–100× backbone).</td></tr>
+<tr><th>FAR domain<br><span class="muted">satellite, medical, …</span></th>
+<td class="q">Freeze early blocks.<br>Train <code>layer3+</code>.<br>Augment hard.</td>
+<td class="q"><strong>Full fine-tune.</strong><br>Low backbone LR + warmup + layer-wise decay.
+<span class="q-here">← EuroSAT (0.918 safe-LR full)</span></td></tr>
+</table>
+<p style="margin-top:.9em"><strong>Place your own dataset with three cheap measurements:</strong></p>
+<ol style="font-size:.75em">
+<li>Nearest-centroid accuracy on frozen features → near or far?</li>
+<li>Frozen accuracy vs dataset size → has it flattened?</li>
+<li>The frozen baseline itself → <em>record it</em>. Nothing later means anything without it.</li>
+</ol>
+
+<aside class="notes">
+This is the slide they photograph. Give them time.
+Emphasise step 3 — the professional habit. 'Fine-tuning got 91%' is meaningless without
+knowing what freezing got.
+</aside>
+</section>
+<section>
+
+<h2>Debugging a bad run</h2>
+<pre><code class="language-text">disappointing val accuracy
+   │
+   ├─ Below your FROZEN baseline?
+   │     ├─ YES → measure feature drift
+   │     │        ├─ drift HIGH → CATASTROPHIC FORGETTING
+   │     │        │               fix: backbone LR ÷100, warmup, gradual unfreeze
+   │     │        └─ drift LOW  → optimisation problem
+   │     │                        fix: head LR, more epochs, was the head reinitialised?
+   │     └─ NO  → train/val gap large?
+   │              ├─ YES → OVERFITTING → freeze more, augment, early stop
+   │              └─ NO  → did val peak then decline?
+   │                       └─ YES → you trained past the good model
+   │                                fix: early stopping + restore_best
+   │
+   └─ Still stuck? The silent failures:
+        · trainable_summary() — did the freeze take effect?
+        · BatchNorm — are the running stats doing what you think?
+        · head — reinitialised for YOUR class count?</code></pre>
+
+<aside class="notes">
+The habit to instil: do NOT change three things and re-run. Work the tree.
+evaluate.diagnose() runs this automatically — demo it on the 1e-2 run in notebook 06.
+</aside>
+</section>
+<section>
+
+<h2>One common misconception</h2>
+<div class="warn" style="font-size:.9em">
+<strong>Freezing changes TRAINING cost. It does not change INFERENCE cost.</strong>
+</div>
+<p style="margin-top:1em">A frozen-backbone model and a fully fine-tuned one of the same
+architecture have <strong>identical latency at serving time</strong>. The same layers run either way.</p>
+<p>If your constraint is deployment cost, the lever is a <strong>different architecture</strong>,
+not a different freezing strategy.</p>
+<div class="warn" style="margin-top:1em;font-size:.78em">
+And "smaller" ≠ "faster". MobileNetV3-Small has ~7× fewer parameters than ResNet-18 and can
+measure <strong>slower</strong> at batch size 1 on a GPU — its many small depthwise convolutions
+trade FLOPs for kernel launches. <strong>Measure latency on your target hardware</strong>;
+do not infer it from a parameter count.
+</div>
+<p class="muted" style="margin-top:.8em">Where freezing <em>does</em> save you:
+training wall-clock, GPU memory, and — with cached features — the backbone runs
+<strong>once</strong> instead of once per epoch.</p>
+
+<aside class="notes">
+Two misconceptions in one slide, both common.
+The second one (smaller != faster) is the same error shape as 'more parameters = better model'
+from Block 1 — reasoning about performance from a parameter count instead of a measurement.
+Notebook 06 has the live timing if someone wants to see it on the room's hardware.
+</aside>
+</section>
+<section>
+
+<h2>The one takeaway</h2>
+<div class="takeaway" style="font-size:1.05em">
+Pre-trained weights are a <strong>fragile asset you are borrowing</strong>.
+What you freeze, how fast you learn, and when you stop either preserve them
+or destroy them — downloading the model is the easy part.
+</div>
+<p style="margin-top:1.1em"><strong>Three things we measured today:</strong></p>
+<ol style="font-size:.8em">
+<li>A frozen backbone training <strong>1,026</strong> parameters beat a from-scratch model
+training <strong>11.2M</strong> by <strong>25 points</strong>.
+More trainable parameters is not more capability.</li>
+<li>The same naive learning rate was <strong>catastrophic</strong> on one dataset
+(0.837 vs 0.915 frozen) and
+<strong>nearly optimal</strong> on the other (0.883 vs
+0.694 frozen). You need a procedure, not a rule.</li>
+<li>Both failure modes look identical from accuracy alone. <strong>Drift tells you which
+one you have</strong> — and they need opposite fixes.</li>
+</ol>
+
+<aside class="notes">
+Say the takeaway a third time. Then point them at:
+- notebooks/ to redo the hands-on blocks
+- teaching/exercises.md for graded practice + the capstone
+- teaching/learner_handout.md as the take-home reference
+</aside>
+</section>
+<section>
+
+<h2>Take it further</h2>
+<div class="grid2">
+<div class="card"><strong>In this repo</strong><br>
+<code>notebooks/01…06</code> — the session, rerunnable<br>
+<code>teaching/exercises.md</code> — graded practice + capstone<br>
+<code>teaching/learner_handout.md</code> — take-home reference<br>
+<code>scripts/run_benchmarks.py</code> — regenerate every number</div>
+<div class="card"><strong>Further reading</strong><br>
+PyTorch Transfer Learning tutorial<br>
+Keras Transfer Learning &amp; Fine-Tuning guide<br>
+Stanford CS231n — Transfer Learning notes<br>
+<span class="muted">Yosinski et al. 2014, "How transferable are features
+in deep neural networks?"</span></div>
+</div>
+<p style="margin-top:1.4em" class="muted">Every number in this deck is read at build time from
+<code>data/results/*.json</code>, produced by <code>scripts/run_benchmarks.py</code>.
+Nothing here was typed by hand.</p>
+
+<aside class="notes">
+The Yosinski paper is the original systematic study of layer-by-layer transferability —
+the empirical basis for everything in the freezing module. Good pointer for the keen ones.
+</aside>
+</section>
+</div></div>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/dist/reveal.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/notes/notes.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@4.6.1/plugin/highlight/highlight.js"></script>
+<script>
+Reveal.initialize({
+  hash: true, slideNumber: 'c/t', transition: 'fade', controls: true, progress: true,
+  width: 1280, height: 760, margin: 0.05,
+  plugins: [ RevealNotes, RevealHighlight ]
+});
+</script>
+</body>
+</html>

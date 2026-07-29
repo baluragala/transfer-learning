@@ -1,0 +1,25 @@
+# Transfer Learning — teaching package requirements
+# --------------------------------------------------
+# Python 3.9+ (tested on 3.13). Everything runs on CPU; MPS/CUDA are used
+# automatically when present, but nothing here requires a GPU.
+#
+# NOTE for pyenv users on macOS: if `import torchvision` fails with
+# "No module named '_lzma'", your Python was built without the xz library.
+# Fix with `brew install xz` then rebuild that Python version, or use
+# Homebrew's python3 instead. See README → Troubleshooting.
+
+# --- core ---------------------------------------------------------------
+torch>=2.0
+torchvision>=0.15
+numpy>=1.24
+
+# --- plots & analysis ---------------------------------------------------
+matplotlib>=3.7
+scikit-learn>=1.3          # only for optional t-SNE in notebook 02
+pillow>=9.5
+
+# --- convenience --------------------------------------------------------
+tqdm>=4.65
+
+# --- notebooks (install separately if you only want the package) --------
+# pip install jupyterlab ipykernel

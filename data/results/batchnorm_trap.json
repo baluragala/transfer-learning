@@ -1,0 +1,1074 @@
+{
+  "name": "batchnorm_trap",
+  "environment": {
+    "torch": "2.13.0",
+    "device": "mps (Apple Silicon GPU)",
+    "threads": 10
+  },
+  "runs": [
+    {
+      "config": {
+        "name": "hymenoptera: BN frozen",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "head",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 16,
+        "head_lr": 0.001,
+        "backbone_lr": null,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 1026,
+        "frozen": 11176512,
+        "trainable_pct": 0.009179123345409337
+      },
+      "lr_groups": {
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.6465803150270806,
+          0.4203225980039503,
+          0.3327653564390589,
+          0.28977674050409286,
+          0.24277582031781555,
+          0.2281072303408482
+        ],
+        "train_acc": [
+          0.6475409836065574,
+          0.8360655737704918,
+          0.889344262295082,
+          0.9180327868852459,
+          0.9139344262295082,
+          0.9549180327868853
+        ],
+        "val_loss": [
+          0.4391310487697327,
+          0.3136282631384781,
+          0.3043775307197197,
+          0.2413904105915743,
+          0.23222715091082005,
+          0.2444975409242842
+        ],
+        "val_acc": [
+          0.803921568627451,
+          0.869281045751634,
+          0.8888888888888888,
+          0.9150326797385621,
+          0.9150326797385621,
+          0.9019607843137255
+        ],
+        "lrs": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          6.189507484554297,
+          3.997081248783009,
+          4.077593230593388,
+          3.6746500588050557,
+          2.862043575306706,
+          2.626784714917202
+        ],
+        "epoch_times": [
+          2.58225417137146,
+          0.9487578868865967,
+          0.972369909286499,
+          0.9810400009155273,
+          1.0374619960784912,
+          0.9289147853851318
+        ],
+        "trainable_at_epoch": [
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.9150326797385621,
+        "best_epoch": 3,
+        "total_time": 7.450798749923706,
+        "overfit_gap": 0.052957248473159746
+      },
+      "evaluation": {
+        "accuracy": 0.9019607843137255,
+        "loss": 0.2444975409242842,
+        "per_class_acc": {
+          "ants": 0.8428571428571429,
+          "bees": 0.9518072289156626
+        },
+        "confusion": [
+          [
+            59,
+            11
+          ],
+          [
+            4,
+            79
+          ]
+        ],
+        "top_k": {
+          "1": 0.9019607843137255
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "bn_stat_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "feature_drift": {
+        "cosine_similarity": 1.0,
+        "cosine_distance": 0.0,
+        "norm_ratio": 1.0
+      },
+      "latency": {
+        "median_ms": 1.3791875026072375,
+        "p90_ms": 1.6464583051856607,
+        "images_per_sec": 725.0645746931323,
+        "batch_size": 1
+      },
+      "wall_time": 8.587951183319092
+    },
+    {
+      "config": {
+        "name": "hymenoptera: BN adapting",
+        "dataset": "hymenoptera",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "head",
+        "freeze_bn_stats": false,
+        "epochs": 6,
+        "batch_size": 16,
+        "head_lr": 0.001,
+        "backbone_lr": null,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 160,
+        "train_subset": null,
+        "val_subset": null,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "hymenoptera",
+        "name": "Hymenoptera (ants vs bees)",
+        "domain": "near",
+        "n_train": 244,
+        "n_val": 153,
+        "n_classes": 2,
+        "classes": [
+          "ants",
+          "bees"
+        ],
+        "image_size": 160
+      },
+      "trainable_groups": [
+        "head"
+      ],
+      "param_summary": {
+        "total": 11177538,
+        "trainable": 1026,
+        "frozen": 11176512,
+        "trainable_pct": 0.009179123345409337
+      },
+      "lr_groups": {
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          0.6465803150270806,
+          0.4203225980039503,
+          0.3327653564390589,
+          0.28977674050409286,
+          0.24277582031781555,
+          0.2281072303408482
+        ],
+        "train_acc": [
+          0.6475409836065574,
+          0.8360655737704918,
+          0.889344262295082,
+          0.9180327868852459,
+          0.9139344262295082,
+          0.9549180327868853
+        ],
+        "val_loss": [
+          0.44842081599765354,
+          0.3516893188158671,
+          0.2991991267095204,
+          0.2911607549081441,
+          0.26569651895099217,
+          0.263007436702454
+        ],
+        "val_acc": [
+          0.8104575163398693,
+          0.869281045751634,
+          0.9150326797385621,
+          0.9150326797385621,
+          0.9215686274509803,
+          0.9215686274509803
+        ],
+        "lrs": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          6.189507484554297,
+          3.997081248783009,
+          4.077593230593388,
+          3.6746500588050557,
+          2.862043575306706,
+          2.626784714917202
+        ],
+        "epoch_times": [
+          1.3622939586639404,
+          0.9934797286987305,
+          0.9731240272521973,
+          0.9797029495239258,
+          1.0570156574249268,
+          0.9625716209411621
+        ],
+        "trainable_at_epoch": [
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.9215686274509803,
+        "best_epoch": 4,
+        "total_time": 6.328187942504883,
+        "overfit_gap": 0.033349405335904914
+      },
+      "evaluation": {
+        "accuracy": 0.9215686274509803,
+        "loss": 0.263007436702454,
+        "per_class_acc": {
+          "ants": 0.9285714285714286,
+          "bees": 0.9156626506024096
+        },
+        "confusion": [
+          [
+            65,
+            5
+          ],
+          [
+            7,
+            76
+          ]
+        ],
+        "top_k": {
+          "1": 0.9215686274509803
+        },
+        "n": 153
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "bn_stat_drift": {
+        "stem": 0.4535914334450698,
+        "layer1": 0.06995232685838113,
+        "layer2": 0.14227172766539306,
+        "layer3": 0.07005642634651181,
+        "layer4": 0.16542877616411036
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.8070838302373886,
+        "cosine_distance": 0.1929161697626114,
+        "norm_ratio": 0.7594248726963997
+      },
+      "latency": {
+        "median_ms": 1.5965209968271665,
+        "p90_ms": 2.2571128007257357,
+        "images_per_sec": 626.3619470005983,
+        "batch_size": 1
+      },
+      "wall_time": 7.471628189086914
+    },
+    {
+      "config": {
+        "name": "eurosat: BN frozen",
+        "dataset": "eurosat",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "head",
+        "freeze_bn_stats": true,
+        "epochs": 6,
+        "batch_size": 16,
+        "head_lr": 0.001,
+        "backbone_lr": null,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 112,
+        "train_subset": 100,
+        "val_subset": 100,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "eurosat",
+        "name": "EuroSAT (Sentinel-2 land cover)",
+        "domain": "far",
+        "n_train": 1000,
+        "n_val": 1000,
+        "n_classes": 10,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "image_size": 112
+      },
+      "trainable_groups": [
+        "head"
+      ],
+      "param_summary": {
+        "total": 11181642,
+        "trainable": 5130,
+        "frozen": 11176512,
+        "trainable_pct": 0.04587877165088992
+      },
+      "lr_groups": {
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          1.8038410844802857,
+          1.0319645824432373,
+          0.7849837665557862,
+          0.645935245513916,
+          0.6589502584934235,
+          0.556788634300232
+        ],
+        "train_acc": [
+          0.398,
+          0.727,
+          0.777,
+          0.82,
+          0.801,
+          0.829
+        ],
+        "val_loss": [
+          1.6115140399932861,
+          1.3333481397628784,
+          1.213901406288147,
+          1.0683671536445618,
+          1.0224905009269714,
+          1.073973623752594
+        ],
+        "val_acc": [
+          0.595,
+          0.66,
+          0.653,
+          0.726,
+          0.724,
+          0.676
+        ],
+        "lrs": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          7.015041945989006,
+          5.606109966811448,
+          4.9800517432024645,
+          4.481028895373278,
+          4.751750780570391,
+          4.274087087599699
+        ],
+        "epoch_times": [
+          2.5760750770568848,
+          3.1169581413269043,
+          2.384984016418457,
+          2.3704121112823486,
+          2.357668161392212,
+          2.298466682434082
+        ],
+        "trainable_at_epoch": [
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.726,
+        "best_epoch": 3,
+        "total_time": 15.104564189910889,
+        "overfit_gap": 0.1529999999999999
+      },
+      "evaluation": {
+        "accuracy": 0.676,
+        "loss": 1.073973623752594,
+        "per_class_acc": {
+          "AnnualCrop": 0.31,
+          "Forest": 0.87,
+          "HerbaceousVegetation": 0.66,
+          "Highway": 0.3,
+          "Industrial": 0.65,
+          "Pasture": 0.96,
+          "PermanentCrop": 0.82,
+          "Residential": 0.81,
+          "River": 0.57,
+          "SeaLake": 0.81
+        },
+        "confusion": [
+          [
+            31,
+            1,
+            2,
+            0,
+            0,
+            23,
+            42,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            87,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0,
+            0,
+            5
+          ],
+          [
+            0,
+            14,
+            66,
+            0,
+            0,
+            5,
+            8,
+            3,
+            2,
+            2
+          ],
+          [
+            0,
+            4,
+            2,
+            30,
+            1,
+            35,
+            22,
+            4,
+            2,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            65,
+            2,
+            10,
+            22,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            1,
+            0,
+            0,
+            96,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            13,
+            0,
+            0,
+            4,
+            82,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            7,
+            7,
+            0,
+            0,
+            2,
+            2,
+            81,
+            1,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            1,
+            0,
+            24,
+            11,
+            4,
+            57,
+            1
+          ],
+          [
+            0,
+            8,
+            1,
+            0,
+            0,
+            9,
+            0,
+            0,
+            1,
+            81
+          ]
+        ],
+        "top_k": {
+          "1": 0.676
+        },
+        "n": 1000
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "bn_stat_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "feature_drift": {
+        "cosine_similarity": 1.0,
+        "cosine_distance": 0.0,
+        "norm_ratio": 1.0
+      },
+      "latency": {
+        "median_ms": 1.3237915045465343,
+        "p90_ms": 1.3359544973354787,
+        "images_per_sec": 755.4059657925897,
+        "batch_size": 1
+      },
+      "wall_time": 38.014962911605835
+    },
+    {
+      "config": {
+        "name": "eurosat: BN adapting",
+        "dataset": "eurosat",
+        "arch": "resnet18",
+        "pretrained": true,
+        "trainable": "head",
+        "freeze_bn_stats": false,
+        "epochs": 6,
+        "batch_size": 16,
+        "head_lr": 0.001,
+        "backbone_lr": null,
+        "weight_decay": 0.0001,
+        "optimizer": "adamw",
+        "momentum": 0.9,
+        "warmup_epochs": 0,
+        "scheduler": null,
+        "patience": null,
+        "grad_clip": null,
+        "label_smoothing": 0.0,
+        "restore_best": true,
+        "image_size": 112,
+        "train_subset": 100,
+        "val_subset": 100,
+        "augment": true,
+        "num_workers": 0,
+        "seed": 42,
+        "extra": {}
+      },
+      "environment": {
+        "torch": "2.13.0",
+        "device": "mps (Apple Silicon GPU)",
+        "threads": 10
+      },
+      "dataset": {
+        "key": "eurosat",
+        "name": "EuroSAT (Sentinel-2 land cover)",
+        "domain": "far",
+        "n_train": 1000,
+        "n_val": 1000,
+        "n_classes": 10,
+        "classes": [
+          "AnnualCrop",
+          "Forest",
+          "HerbaceousVegetation",
+          "Highway",
+          "Industrial",
+          "Pasture",
+          "PermanentCrop",
+          "Residential",
+          "River",
+          "SeaLake"
+        ],
+        "image_size": 112
+      },
+      "trainable_groups": [
+        "head"
+      ],
+      "param_summary": {
+        "total": 11181642,
+        "trainable": 5130,
+        "frozen": 11176512,
+        "trainable_pct": 0.04587877165088992
+      },
+      "lr_groups": {
+        "head": 0.001
+      },
+      "history": {
+        "train_loss": [
+          1.8038410844802857,
+          1.0319645824432373,
+          0.7849837665557862,
+          0.645935245513916,
+          0.6589502584934235,
+          0.556788634300232
+        ],
+        "train_acc": [
+          0.398,
+          0.727,
+          0.777,
+          0.82,
+          0.801,
+          0.829
+        ],
+        "val_loss": [
+          1.1877536687850951,
+          0.8414024605751037,
+          0.6827091510295868,
+          0.6284888660907746,
+          0.5581684122085572,
+          0.5144319554567337
+        ],
+        "val_acc": [
+          0.697,
+          0.783,
+          0.816,
+          0.831,
+          0.846,
+          0.849
+        ],
+        "lrs": [
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ],
+          [
+            0.001
+          ]
+        ],
+        "grad_norms": [
+          7.015041945989006,
+          5.606109966811448,
+          4.9800517432024645,
+          4.481028895373278,
+          4.751750780570391,
+          4.274087087599699
+        ],
+        "epoch_times": [
+          2.4334239959716797,
+          2.2543041706085205,
+          2.2026400566101074,
+          2.2882120609283447,
+          2.3016531467437744,
+          2.1568210124969482
+        ],
+        "trainable_at_epoch": [
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ],
+          [
+            "head"
+          ]
+        ],
+        "best_val_acc": 0.849,
+        "best_epoch": 5,
+        "total_time": 13.637054443359375,
+        "overfit_gap": -0.020000000000000018
+      },
+      "evaluation": {
+        "accuracy": 0.849,
+        "loss": 0.5144319554567337,
+        "per_class_acc": {
+          "AnnualCrop": 0.87,
+          "Forest": 0.96,
+          "HerbaceousVegetation": 0.74,
+          "Highway": 0.69,
+          "Industrial": 0.92,
+          "Pasture": 0.85,
+          "PermanentCrop": 0.78,
+          "Residential": 0.92,
+          "River": 0.81,
+          "SeaLake": 0.95
+        },
+        "confusion": [
+          [
+            87,
+            0,
+            1,
+            3,
+            0,
+            3,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            96,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            8,
+            74,
+            0,
+            0,
+            4,
+            10,
+            3,
+            1,
+            0
+          ],
+          [
+            4,
+            2,
+            3,
+            69,
+            2,
+            7,
+            1,
+            5,
+            7,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            92,
+            0,
+            2,
+            5,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            7,
+            1,
+            0,
+            85,
+            3,
+            1,
+            0,
+            0
+          ],
+          [
+            6,
+            1,
+            5,
+            3,
+            4,
+            2,
+            78,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            2,
+            0,
+            4,
+            1,
+            0,
+            92,
+            0,
+            0
+          ],
+          [
+            2,
+            5,
+            1,
+            4,
+            0,
+            4,
+            0,
+            2,
+            81,
+            1
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            1,
+            0,
+            2,
+            95
+          ]
+        ],
+        "top_k": {
+          "1": 0.849
+        },
+        "n": 1000
+      },
+      "weight_drift": {
+        "stem": 0.0,
+        "layer1": 0.0,
+        "layer2": 0.0,
+        "layer3": 0.0,
+        "layer4": 0.0
+      },
+      "bn_stat_drift": {
+        "stem": 0.7216698791945153,
+        "layer1": 0.14872551951822088,
+        "layer2": 0.1630263762316386,
+        "layer3": 0.15249023588385205,
+        "layer4": 0.26157532864412725
+      },
+      "feature_drift": {
+        "cosine_similarity": 0.6087673529982567,
+        "cosine_distance": 0.3912326470017433,
+        "norm_ratio": 1.3648680448532104
+      },
+      "latency": {
+        "median_ms": 1.3716874964302406,
+        "p90_ms": 1.7465622004237957,
+        "images_per_sec": 729.0290263653043,
+        "batch_size": 1
+      },
+      "wall_time": 33.221224308013916
+    }
+  ]
+}

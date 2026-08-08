@@ -1,4 +1,4 @@
-# Instructor Guide — Transfer Learning (C7-W1-S2)
+# Instructor Guide — Transfer Learning
 
 **Format:** 120-minute live session
 **Modality:** Live coding + discussion. Six Colab-compatible notebooks driven from a shared

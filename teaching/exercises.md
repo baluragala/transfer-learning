@@ -1,6 +1,6 @@
 # Transfer Learning — Practice Exercises
 
-**Session:** C7-W1-S2 · **Duration:** 120 minutes · **Package:** `transfer_learning`
+**Duration:** 120 minutes · **Package:** `transfer_learning`
 **Datasets:** hymenoptera (near domain) · EuroSAT (far domain) · synthetic (offline)
 
 ---

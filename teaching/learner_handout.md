@@ -1,4 +1,4 @@
-# Learner Handout — Transfer Learning (C7-W1-S2)
+# Learner Handout — Transfer Learning
 
 **Take-home reference for the 120-minute session.** Keep this next to the six notebooks and
 the `transfer_learning` package.

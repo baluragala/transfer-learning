@@ -1,7 +1,7 @@
 # Transfer Learning — Teaching Package Design
 
 **Date:** 2026-07-29
-**Source agenda:** `Agenda_C7_GenAI_W1S2_TransferLearning_Learner.pdf` (120-min live session, C7-W1-S2)
+**Source agenda:** `Agenda_GenAI_TransferLearning_Learner.pdf` (120-min live session)
 **Reference style:** `../gen-ai/building-rag-pipelines`
 
 ## Goal

@@ -1,4 +1,4 @@
-# Transfer Learning — C7-W1-S2
+# Transfer Learning
 
 A complete, hands-on teaching package for the 120-minute live session
 **"Transfer Learning"**. It teaches transfer learning as a **sequence of engineering

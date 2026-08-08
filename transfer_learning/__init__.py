@@ -1,6 +1,6 @@
 """
-transfer_learning — a teaching package for the C7-W1-S2 live session.
-=====================================================================
+transfer_learning — a teaching package for the live session.
+============================================================
 
 The one takeaway
 ----------------
